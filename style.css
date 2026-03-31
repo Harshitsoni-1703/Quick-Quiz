@@ -1,0 +1,116 @@
+:root {
+    --primary: #4f46e5;
+    --success: #22c55e;
+    --error: #ef4444;
+    --dark: #0f172a;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--dark);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* Background Decoration */
+.background-circles .circle {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--primary), #ec4899);
+    z-index: -1;
+    filter: blur(80px);
+}
+.circle:nth-child(1) { width: 300px; height: 300px; top: -50px; left: -50px; opacity: 0.5; }
+.circle:nth-child(2) { width: 250px; height: 250px; bottom: -50px; right: -50px; opacity: 0.3; }
+
+.quiz-container {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass);
+    padding: 2rem;
+    border-radius: 1.5rem;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 2rem;
+}
+
+.progress-box {
+    flex-grow: 1;
+    height: 8px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.4s ease;
+}
+
+.stat { font-weight: 600; font-size: 0.9rem; min-width: 50px; }
+
+.question-container #q-count { color: #94a3b8; font-size: 0.85rem; text-transform: uppercase;
+animation: fadeIn 0.5s ease-in-out;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+} }
+
+.question-container h2 { margin: 0.5rem 0 1.5rem; font-size: 1.4rem; line-height: 1.4; }
+
+.options-grid { display: grid; gap: 12px; }
+
+.option {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass);
+    padding: 1rem;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--primary); }
+.option.correct { background: var(--success); border-color: var(--success); color: white; }
+.option.wrong { background: var(--error); border-color: var(--error); color: white; }
+
+#next-btn {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+#next-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.hidden { display: none; }
+
+.result-content { text-align: center; padding: 2rem; }
+.trophy-icon { font-size: 4rem; color: #fbbf24; margin-bottom: 1rem; }
+.retry-btn { margin-top: 1.5rem; padding: 0.8rem 2rem; border-radius: 0.5rem; border: none; cursor: pointer; background: white; color: var(--dark); font-weight: bold;}
+
